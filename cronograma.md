@@ -7,7 +7,7 @@ Definir o escopo do projeto e mapear o fluxo em uma máquina de estados (macro e
 - [ ] Estudar e definir a formulação do observador de estados
 - [ ] Mapear interfaces de comunicação (tópicos/serviços, taxas, transporte e políticas de QoS)
 - [ ] Definir arquitetura do *heartbeat* em duas camadas (payload mínimo, taxa de 5–10 Hz, QoS `BEST_EFFORT`, regra de `timeout` e *failover*/`RTL`)
-
+- [ ] I2c implementação no rms
 ## Semana 2 — Controle, Observador, FSM e Comunicação Básica
 Fechar a malha inicial, integrar o observador, subir a FSM no RTOS e garantir a comunicação funcional com *heartbeat*.
 - [ ] Ajustar ganhos em `altitude_control.py` (e checar acoplamento com `nav_quad.py`)
