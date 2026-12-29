@@ -5,7 +5,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 t = sp.symbols('t')
-theta = sp.symbols('theta')
+theta = sp.Function('theta')(t)
+phi = sp
 i, j, k = sp.symbols('i j k', commutative=False)   # <- unica mudanca na declaracao
 
 # rules (agora como regras de substituicao em vez de atribuicoes)
@@ -66,11 +67,11 @@ def rhs(t, y):
     return np.r_[f(*wv), q_dot]
  
 
-qe  = qmul(conj(qd), q)
-qe  = qe if qe[0] >= 0 else -qe
-tau = -kp * 2*qe[2] - kd*w
-w_dot = tau / Jy
-q_dot = 0.5 * qmul(q, [0, 0, w, 0])
+# qe  = qmul(conj(qd), q)
+# qe  = qe if qe[0] >= 0 else -qe
+# tau = -kp * 2*qe[2] - kd*w
+# w_dot = tau / Jy
+# q_dot = 0.5 * qmul(q, [0, 0, w, 0])
 
 # v_ = q*v*q_
 

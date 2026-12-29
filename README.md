@@ -1,10 +1,23 @@
-# tcc
+# TCC
 Este projeto é baseado em um controle de enxame de drone em duas camadas. na primeira camada de hardware usamos px4-autopilot
 a qual possui todas as funcionalidades para o funcionamento individual de cada drone.Na camad de middleware usamos 
 o ros2 para comunicação individual.A dinamica adotada para o enxame , é a mestre escravo que torna o drone mestre mais 
 poderoso em questão de hardware.A ideia é que só o drone mestre use Ros2 e os escravos usem microros, com um controle 
 mais autoral.Para um enxame mestre-escravo funcionar sem virar "queda coletiva", a divisão precisa obedecer a uma regra simples: 
 o escravo é dono da física local (estabilização, leitura de sensores e segurança); o mestre é dono da geometria global (coordenação, metas e supervisão).
+
+## Escopo Inicial (MVP)
+### Incluso
+- Arquitetura mestre-seguidor com controle local independente nos seguidores
+- Comunicação via WLAN/micro-ROS com heartbeat em duas camadas (FreeRTOS + ROS)
+- Máquina de estados (FSM) para inicialização, operação nominal e failsafe/contingência
+- MPC centralizado gerando referências simples (ex.: offsets fixos / *waypoints* básicos)
+
+### Fora do escopo inicial
+- Eleição dinâmica de novo mestre (split-brain / consenso distribuído)
+- Trajetórias dinâmicas, replanejamento e formas geométricas adaptativas/reconfiguráveis
+- Operação em ambiente externo com obstáculos dinâmicos ou vento severo
+- Otimização final de hardware/BOM
 
 # Arquitetura de Enxame Mestre-Escravo com RTOS (FreeRTOS), RMS e Failsafe Local
 
