@@ -1,8 +1,8 @@
 ## Semana 1 — Base, Escopo e Modelagem
 Definir o escopo do projeto e mapear o fluxo em uma máquina de estados (macro e micro) antes de travar as equações.
 - [x] Definir requisitos, escopo inicial e máquina de estados (modos e transições)
-- [ ] Consolidar modelo matemático base (`modelo.py`)
-- [ ] Validar equações com casos de teste e invariantes (ex.: norma de quatérnion)
+- [x] Consolidar modelo matemático base (`modelo.py`)
+- [x] Validar equações com casos de teste e invariantes (ex.: norma de quatérnion)
 - [x] Concluir implementação do escalonamento *Rate Monotonic* (RMS)
 - [ ] Estudar e definir a formulação do observador de estados
 - [ ] Mapear interfaces de comunicação (tópicos/serviços, taxas, transporte e políticas de QoS)

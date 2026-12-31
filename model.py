@@ -93,3 +93,26 @@ f_rhs = sp.Matrix([eq.rhs for eq in sistema_edo])
 
 for eq in sistema_edo:
     sp.pprint(eq)
+
+# --- VALIDAÇÃO ---
+def Rx(a): return sp.Matrix([[1,0,0],[0,sp.cos(a),-sp.sin(a)],[0,sp.sin(a),sp.cos(a)]])
+def Ry(a): return sp.Matrix([[sp.cos(a),0,sp.sin(a)],[0,1,0],[-sp.sin(a),0,sp.cos(a)]])
+def Rz(a): return sp.Matrix([[sp.cos(a),-sp.sin(a),0],[sp.sin(a),sp.cos(a),0],[0,0,1]])
+
+R = Rz(psi) * Ry(theta) * Rx(phi)          # corpo -> inercial (NED)
+V, W = sp.Matrix([u,v,w]), sp.Matrix([p,q,r])
+J = sp.diag(Jx, Jy, Jz)
+f = f_rhs.subs({sigma_phi: 1/Jx, sigma_theta: 1/Jy, sigma_psi: 1/Jz})
+pos, vd, ang, wd = f[0:3,0], f[3:6,0], f[6:9,0], f[9:12,0]
+S = sp.Matrix([[0,-r,q],[r,0,-p],[-q,p,0]])
+Rdot = sum((R.diff(a)*d for a, d in zip((phi,theta,psi), ang)), sp.zeros(3))
+
+testes = {
+    "posicao":    pos - sp.diag(1,1,-1)*R*V,
+    "atitude":    Rdot - R*S,
+    "translacao": R*(vd + W.cross(V)) - sp.Matrix([0,0,g]) - R*sp.Matrix([0,0,-F/m]),
+    "rotacao":    J*wd + W.cross(J*W) - sp.Matrix([tau_phi, tau_theta, tau_psi]),
+}
+for nome, res in testes.items():
+    erros = [i for i, e in enumerate(res) if sp.simplify(sp.expand(e)) != 0]
+    print(nome, "OK" if not erros else f"ERRO nos componentes {erros}")
